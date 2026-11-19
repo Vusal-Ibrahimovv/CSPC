@@ -62,3 +62,17 @@ The Snakemake rule automates generating `figure.png` from `decay_observed.csv` u
   - Both Newton and SLSQP showed that the reaction reached equilibrium at x around 0.78 (or 0.66 depending on K), where H2 and I2 form HI.
 - **Titration (Part 5):**
   - Found the equivalence point at V around 50 mL, which matches the highest peak on the pH slope graph.
+
+
+## PW3 --- Data, Distributions, Testing, and Causation
+
+Full report, scripts and plots: [PW3/README.md](PW3/README.md)
+
+**Data:** Heart Disease (Cleveland), Kaggle / UCI (303 patients), and a synthetic chemicals_cancer.csv (1000 patients).
+
+**Results:**
+- **Normality (Part 1):** Shapiro-Wilk rejects normality for all four variables (age p = 0.006, chol 5.9e-09, trestbps 1.8e-06, thalach 7.0e-05). age is only slightly off (approximately normal), chol, trestbps and thalach are clearly skewed. So I used non-parametric methods.
+- **Heart rate (Part 2):** Mann-Whitney U test, p = 1.9e-13. Patients with disease reach a lower max heart rate: 139.3 +/- 1.9 bpm vs 158.4 +/- 1.5 bpm for healthy (mean +/- standard error).
+- **Age vs heart rate:** Spearman rho = -0.39, max heart rate decreases with age.
+- **Chemicals (Part 3):** At first cadmium looked like the cause (r = 0.88 vs 0.39 for benzene). But cadmium is almost the same as pollution_index (r = 0.98). When patients with similar pollution are compared, the cadmium link drops (r = 0.18-0.32) and the benzene link stays strong (r = 0.67-0.76).
+- **Conclusion:** Benzene is the real cause of malignancy. Cadmium only looked guilty because it follows the pollution level, which is a confounding variable.

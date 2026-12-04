@@ -76,3 +76,16 @@ Full report, scripts and plots: [PW3/README.md](PW3/README.md)
 - **Age vs heart rate:** Spearman rho = -0.39, max heart rate decreases with age.
 - **Chemicals (Part 3):** At first cadmium looked like the cause (r = 0.88 vs 0.39 for benzene). But cadmium is almost the same as pollution_index (r = 0.98). When patients with similar pollution are compared, the cadmium link drops (r = 0.18-0.32) and the benzene link stays strong (r = 0.67-0.76).
 - **Conclusion:** Benzene is the real cause of malignancy. Cadmium only looked guilty because it follows the pollution level, which is a confounding variable.
+
+
+
+## PW4 --- Machine Learning: Supervised and Unsupervised
+
+Full report, scripts and plots: [PW4/README.md](PW4/README.md)
+
+**Results:**
+- **Concrete regression:** linear test R2 = 0.58, polynomial degree 3 test R2 = 0.88, degree 4 overfits (R2 = -4.2).
+- **Classification (>= 40 MPa):** KNN K=7 test accuracy 0.84, tree depth 5 0.85; threshold 0.9 chosen to avoid false approvals.
+- **Importance:** cement and age are the most important inputs.
+- **Wine:** PCA on raw data is dominated by proline; after scaling, K-Means (k=3) agrees 96.6% with the true cultivars.
+- **Snakemake:** one command, `snakemake --cores 1`, reproduces everything.
